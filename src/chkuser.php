@@ -17,7 +17,8 @@ class chkinput{
 
    function checkinput(){
      include("conn/conn.php");
-     $sql=mysql_query("select * from tb_admin where name='".$this->name."'",$conn);
+     $name=mysql_real_escape_string($this->name,$conn);
+     $sql=mysql_query("select * from tb_admin where name='".$name."'",$conn);
      $info=mysql_fetch_array($sql);
      if($info==false){
           echo "<script language='javascript'>alert('不存在此用户！');history.back();</script>";
